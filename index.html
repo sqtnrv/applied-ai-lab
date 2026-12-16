@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied AI Lab · Aissam-Eddine Biaa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#142e30;font:16px/1.55 system-ui,sans-serif}main{max-width:1090px;margin:auto;padding:32px 5vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header,small,button,footer,.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}header{border-bottom:1px solid #bccbc6;padding-bottom:22px}a{color:inherit}h1{font-size:clamp(42px,6.5vw,76px);letter-spacing:-.06em;line-height:1.07;margin:45px 0 28px}h2{font-size:28px;letter-spacing:-.04em;line-height:1.18;margin:12px 0}nav{justify-content:flex-start;gap:7px;margin-bottom:25px}nav a{padding:9px 16px;border:1px solid #b8c7c1;border-radius:25px;text-decoration:none;font-size:14px;font-weight:600}nav a[aria-current]{background:#133839;color:white;border-color:#133839}section:not([hidden]){display:grid;grid-template-columns:1fr 1.25fr;gap:20px}.box,article{background:white;border-radius:16px;padding:clamp(20px,3vw,34px);border:1px solid #dce3dc;min-width:0}article{background:#113837;color:#ebfff5;border:none;overflow-wrap:anywhere}article small,article .eyebrow{color:#a9dfce}p{margin:10px 0 18px;font-size:15px}input,textarea{font:inherit;accent-color:#067969;width:100%;margin:8px 0 16px}textarea,input[type=text]{padding:10px;font:14px/1.55 ui-monospace,monospace;background:#f6f8f6;border:1px solid #a7bcb7;border-radius:6px;color:inherit}textarea{resize:vertical}label{display:block;font-weight:600;font-size:14px}output{float:right;color:#007969}strong{font-size:clamp(36px,5vw,62px);display:block;letter-spacing:-.05em;line-height:1.25;color:#cefa85;margin:8px 0}svg{width:100%;display:block;margin:20px 0}footer{margin:22px 0;color:#466764;font-size:11px}hr{border:0;border-top:1px solid #ffffff35;margin:20px 0}span{color:#087367}article p{white-space:pre-wrap}article p:last-child{margin-bottom:0}@media(max-width:730px){section:not([hidden]){grid-template-columns:1fr}main{padding:22px 4vw}nav a{padding:7px 10px;font-size:13px}h1{margin:30px 0 20px}}
+</style>
+<main><header><div>◒ &nbsp; Aissam-Eddine Biaa</div><a href="https://github.com/sqtnrv/applied-ai-lab">View source ↗</a></header>
+<h1>Applied AI Lab<span>.</span></h1>
+<nav><a href="#maintenance">01 &nbsp;Machine risk</a><a href="#finance">02 &nbsp;Cash flow</a><a href="#documents">03 &nbsp;Document search</a></nav>
+<section id="maintenance"><div class="box"><small>01 / Logistic regression</small><h2>Machine failure risk</h2><p>Adjust three simulated sensor readings to see how a classifier responds.</p>
+<label>Temperature <output></output><input type="range" min="40" max="100" value="76"></label>
+<label>Vibration <output></output><input type="range" min="0" max="10" value="6" step=".1"></label>
+<label>Operating time <output></output><input type="range" min="0" max="2000" step="10" value="1280"></label></div>
+<article aria-live="polite"></article></section>
+<section id="finance" hidden><div class="box"><small>02 / Time series</small><h2>Forecast monthly cash flow</h2><p>Enter monthly income and expenses in MAD, oldest first. Each line represents one month.</p>
+<label>Income, expenses<textarea rows="8" spellcheck="false">6000,4800
+6200,5300
+6400,5000
+6200,4650
+6700,5400
+6800,5100
+7100,5150
+7200,5400</textarea></label></div><article aria-live="polite"></article></section>
+<section id="documents" hidden><div class="box"><small>03 / TF-IDF retrieval</small><h2>Find supporting passages</h2><p>Paste short notes, one passage per line. The search ranks exact word matches by cosine similarity.</p>
+<label>Notes<textarea rows="7" maxlength="40000">The pump inspection report is in the April maintenance folder.
+The vibration logs are stored in the sensor archive.
+The June inspection was moved to Monday.</textarea></label>
+<label>Question<input type="text" maxlength="500" value="Where are the vibration logs?"></label></div><article aria-live="polite"></article></section>
+<footer>Runs in your browser &nbsp;·&nbsp; Sample data &nbsp;·&nbsp; Inputs stay on this device</footer></main>
+<script type="module" src="./app.mjs"></script></html>
