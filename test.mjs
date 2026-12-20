@@ -22,3 +22,16 @@ test('passage numbers, unicode tokens and unmatched queries',()=>{
   assert.deepEqual(retrieve('pump','gasket'),[]);
   assert.deepEqual(retrieve('',''),[]);
 });
+
+test('rank by relevance and return at most three passages', () => {
+  const notes = ['pump A', 'pump B', 'pump C', 'pump vibration'].join('\n');
+  const results = retrieve(notes, 'pump vibration');
+  assert.deepEqual(results.map(hit => hit.passage), [4, 1, 2]);
+  assert.ok(results[0].score > results[1].score);
+});
+
+test('ignore blank lines in Windows-style notes', () => {
+  const [hit] = retrieve('Motor status\r\n  \r\n  Pression élevée  \r\n', 'PRESSION');
+  assert.equal(hit.passage, 2);
+  assert.equal(hit.text, 'Pression élevée');
+});
