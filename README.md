@@ -24,8 +24,8 @@ Open http://127.0.0.1:8080/ and adjust the inputs.
 The browser shows original passages. The command line can also pass those passages to a local Ollama model. Use a local model you already have installed and a plain text file with one passage per line.
 
 ```sh
-node ask.mjs notes.txt Where are the vibration logs?
-OLLAMA_MODEL=llama3.2 node ask.mjs notes.txt Where are the vibration logs?
+node ask.mjs examples/maintenance.txt Where are the vibration logs?
+OLLAMA_MODEL=llama3.2 node ask.mjs examples/maintenance.txt Where are the vibration logs?
 ```
 
 The second command requires Ollama on loopback port 11434 with the named model available. Verify generated answers against the printed excerpts. Similarity measures word overlap and cannot establish factual correctness.

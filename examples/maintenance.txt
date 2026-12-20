@@ -1,0 +1,3 @@
+The inspection calendar is in the planning folder.
+Vibration logs are in the sensor archive under pump P-17.
+The shift supervisor keeps the spare parts register.
