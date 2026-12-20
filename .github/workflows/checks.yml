@@ -20,3 +20,9 @@ jobs:
           node --test test.mjs
           node --check app.mjs
           node --check ask.mjs
+      - name: Check sample citations and the no-match response
+        run: |
+          result=$(node ask.mjs examples/maintenance.txt 'Where are the vibration logs?')
+          test "$result" = '[2] Vibration logs are in the sensor archive under pump P-17.'
+          result=$(node ask.mjs examples/maintenance.txt 'compressor')
+          test "$result" = 'No matching passages.'
