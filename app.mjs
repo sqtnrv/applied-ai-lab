@@ -12,7 +12,9 @@ function chart(values,cut,description){
 }
 function risk(){
   const [t,v,h]=Array.from(document.querySelectorAll('input[type=range]'),(el,i)=>{
-    el.previousElementSibling.value=el.value+[' °C',' mm/s',' h'][i];return Number(el.value);
+    el.previousElementSibling.textContent=el.value+[' °C',' mm/s',' h'][i];
+    el.setAttribute('aria-valuetext',el.value+[' degrees Celsius',' millimeters per second',' hours'][i]);
+    return Number(el.value);
   });
   const pct=x=>(x*100).toFixed(1)+'%';
   const values=Array.from({length:11},(_,i)=>model.predict(t,i,h));
