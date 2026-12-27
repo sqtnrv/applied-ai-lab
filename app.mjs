@@ -49,7 +49,10 @@ for(const [id,update] of Object.entries({maintenance:risk,finance:cash,documents
 function route(){
   const id=['#finance','#documents'].includes(location.hash)?location.hash:'#maintenance';
   document.querySelectorAll('section').forEach(s=>s.hidden='#'+s.id!==id);
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash===id));
+  document.querySelectorAll('nav a').forEach(a=>{
+    if(a.hash===id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
   scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
