@@ -35,3 +35,20 @@ test('ignore blank lines in Windows-style notes', () => {
   assert.equal(hit.passage, 2);
   assert.equal(hit.text, 'Pression élevée');
 });
+
+test('forecast accepts decimal MAD, deficits and Windows CSV rows', () => {
+  const csv = ['0,0.10', '0.30,0.30', '1.10,1', '1.20,1', '1.30,1'].join('\r\n');
+  assert.deepEqual(forecast(csv).net, [-0.1, 0, 0.1, 0.2, 0.3]);
+  assert.throws(() => forecast(csv.replace('0.10', '0.105')));
+});
+
+test('cash flow history accepts 5 through 120 complete months', () => {
+  const rows = count => '20,10\n'.repeat(count);
+  for (const count of [4, 121]) assert.throws(() => forecast(rows(count)));
+  for (const count of [5, 120]) {
+    const result = forecast(rows(count));
+    assert.deepEqual(result.next, [10, 10, 10]);
+    assert.equal(result.mae, 0);
+    assert.equal(result.naive, 0);
+  }
+});
