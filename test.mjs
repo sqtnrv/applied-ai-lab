@@ -52,3 +52,31 @@ test('cash flow history accepts 5 through 120 complete months', () => {
     assert.equal(result.naive, 0);
   }
 });
+
+test('optional local generation receives only retrieved passages', async t => {
+  const original = process.argv;
+  const model = process.env.OLLAMA_MODEL;
+  t.after(() => {
+    process.argv = original;
+    if (model === undefined) delete process.env.OLLAMA_MODEL;
+    else process.env.OLLAMA_MODEL = model;
+  });
+  process.argv = [process.execPath, 'ask.mjs', 'examples/maintenance.txt', 'vibration'];
+  process.env.OLLAMA_MODEL = 'test-model';
+  t.mock.method(process, 'exit', () => assert.fail('Expected a matching passage'));
+  const log = t.mock.method(console, 'log', () => {});
+  const request = t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'http://127.0.0.1:11434/api/generate');
+    assert.equal(options.method, 'POST');
+    const body = JSON.parse(options.body);
+    assert.equal(body.model, 'test-model');
+    assert.deepEqual(JSON.parse(body.prompt), {
+      question: 'vibration',
+      context: '[2] Vibration logs are in the sensor archive under pump P-17.'
+    });
+    return Response.json({response: 'See the archive [2].'});
+  });
+  await import('./ask.mjs');
+  assert.equal(request.mock.callCount(), 1);
+  assert.deepEqual(log.mock.calls.at(-1).arguments, ['See the archive [2].']);
+});
